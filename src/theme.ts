@@ -60,7 +60,7 @@ const theme = createTheme({
         fontSize: '1.25rem',
       },
     },
-    // h3: Card headings (experience, education, projects)
+    // h3: Card headings (experience, education, publications)
     h3: {
       fontSize: '1rem',
       fontWeight: 500,

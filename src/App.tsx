@@ -5,10 +5,10 @@ import { SectionWrapper } from './components/SectionWrapper.tsx'
 import { About } from './components/About.tsx'
 import { Eduction } from './components/Eduction.tsx'
 import { Experience } from './components/Experience.tsx'
-import { Projects } from './components/Projects.tsx'
+import { Publications } from './components/Publications.tsx'
 import {SiteDescription} from "./components/SiteDescription.tsx";
 
-const SECTIONS = ['about', 'education', 'experience', 'projects'] as const
+const SECTIONS = ['about', 'education', 'experience', 'publications'] as const
 
 function App() {
   const spotlightRef = useRef<HTMLDivElement>(null)
@@ -95,8 +95,8 @@ function App() {
             <Experience />
           </SectionWrapper>
 
-          <SectionWrapper id="projects" label="Selected projects" title="Projects">
-            <Projects />
+          <SectionWrapper id="publications" label="Publications" title="Publications">
+            <Publications />
           </SectionWrapper>
           <SiteDescription/>
         </Box>

@@ -1,55 +1,30 @@
 import { Box, Typography, Chip, Link as MuiLink } from '@mui/material'
 import { colors } from '../theme.ts'
+import { ArrowIcon } from './Experience.tsx'
 import chessboardImg from '../assets/chessboard.jpeg'
 
-interface Project {
-  name: string
+interface Publication {
+  title: string
+  authors: string
+  venue: string
   description: string
   link: string
-  skills: string[]
+  tags: string[]
   image?: string
 }
 
-const defaultProjects: Project[] = [
+const defaultPublications: Publication[] = [
   {
-    name: 'ChessHub',
+    title: 'Web-Applikation zur Digitalisierung von Schach-Partieformularen',
+    authors: 'Benjamin Kostka, Sebastian Fischer',
+    venue: 'AKWI 2025 · GI Digital Library',
     description:
-      'Website to manage chess games for clubs, teams and private ones. Features include game management, player profiles, and real-time updates.',
-    link: 'https://chesshub.app/',
-    skills: ['Docker', 'Java', 'Maven', 'Spring Boot', 'Microservices', 'Python', 'FastAPI'],
+      'Prototype web application using machine learning, OCR, and transformer models to automatically digitize handwritten chess scoresheets from a photo upload.',
+    link: 'https://doi.org/10.18420/akwi2025_16',
+    tags: ['AKWI 2025', 'Machine Learning', 'OCR', 'Transformer', 'DOI'],
     image: chessboardImg,
   },
 ]
-
-function ArrowIcon() {
-  return (
-    <Box
-      component="svg"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      aria-hidden="true"
-      sx={{
-        display: 'inline-block',
-        width: 16,
-        height: 16,
-        ml: 0.5,
-        flexShrink: 0,
-        transition: 'transform 0.2s ease',
-        transform: 'translateY(1px)',
-        '.card-item:hover &': {
-          transform: 'translate(4px, -4px)',
-        },
-      }}
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z"
-        clipRule="evenodd"
-      />
-    </Box>
-  )
-}
 
 const cardListSx = {
   display: 'flex',
@@ -79,28 +54,28 @@ const cardSx = {
   },
 }
 
-interface ProjectsProps {
-  projects?: Project[]
+interface PublicationsProps {
+  publications?: Publication[]
 }
 
-export function Projects({ projects = defaultProjects }: ProjectsProps) {
+export function Publications({ publications = defaultPublications }: PublicationsProps) {
   const { slate } = colors
 
   return (
     <Box sx={cardListSx}>
-      {projects.map((proj, idx) => (
+      {publications.map((pub, idx) => (
         <Box
           className="card-item"
           sx={cardSx}
           key={idx}
-          onClick={() => window.open(proj.link, '_blank')}
+          onClick={() => window.open(pub.link, '_blank', 'noopener,noreferrer')}
         >
-          {/* Project thumbnail */}
-          {proj.image ? (
+          {/* Publication thumbnail */}
+          {pub.image ? (
             <Box
               component="img"
-              src={proj.image}
-              alt={`${proj.name} preview`}
+              src={pub.image}
+              alt={`${pub.title} preview`}
               sx={{
                 width: '100%',
                 objectFit: 'cover',
@@ -120,10 +95,10 @@ export function Projects({ projects = defaultProjects }: ProjectsProps) {
           <Box>
             <Typography variant="h3" component="h3">
               <MuiLink
-                href={proj.link}
+                href={pub.link}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`${proj.name} (opens in a new tab)`}
+                aria-label={`${pub.title} (opens in a new tab)`}
                 onClick={(e: React.MouseEvent) => e.stopPropagation()}
                 sx={{
                   color: slate[200],
@@ -134,17 +109,20 @@ export function Projects({ projects = defaultProjects }: ProjectsProps) {
                 }}
               >
                 <Box component="span" sx={{ display: 'inline-block' }}>
-                  {proj.name}
+                  {pub.title}
                   <ArrowIcon />
                 </Box>
               </MuiLink>
             </Typography>
+            <Typography variant="body2" sx={{ mt: 0.5, color: slate[400], fontWeight: 500 }}>
+              {pub.authors} · {pub.venue}
+            </Typography>
             <Typography variant="body2" sx={{ mt: 1 }}>
-              {proj.description}
+              {pub.description}
             </Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-              {proj.skills.map((skill, i) => (
-                <Chip key={i} label={skill} size="small" />
+              {pub.tags.map((tag, i) => (
+                <Chip key={i} label={tag} size="small" />
               ))}
             </Box>
           </Box>
