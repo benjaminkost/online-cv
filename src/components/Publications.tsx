@@ -20,8 +20,8 @@ const defaultPublications: Publication[] = [
     venue: 'AKWI 2025 · GI Digital Library',
     description:
       'Prototype web application using machine learning, OCR, and transformer models to automatically digitize handwritten chess scoresheets from a photo upload.',
-    link: 'https://doi.org/10.18420/akwi2025_16',
-    tags: ['AKWI 2025', 'Machine Learning', 'OCR', 'Transformer', 'DOI'],
+    link: 'https://orcid.org/0009-0009-7181-1736',
+    tags: ['AKWI 2025', 'Machine Learning', 'OCR', 'Transformer', 'ORCID'],
     image: chessboardImg,
   },
 ]
